@@ -14,6 +14,7 @@ FILES = (
     "j-mode/references/workflow.md",
     "j-mode/references/verification.md",
     "j-mode/references/handoff.md",
+    "j-mode/references/pstack.md",
     "j-mode/templates/Plan.md",
     "j-mode/templates/Review.md",
     "j-mode/templates/ReviewPack.md",

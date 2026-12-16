@@ -7,6 +7,8 @@ description: "제출된 구현과 증적을 승인된 Plan·실제 diff·커밋�
 
 이 파일을 기준으로 [작업 원칙](../j-mode/references/principles.md), [개발 절차](../j-mode/references/workflow.md), [검증 기준](../j-mode/references/verification.md)을 읽고 현재 프로젝트 지침이 있으면 함께 적용한다. [인계 규칙](../j-mode/references/handoff.md)을 확인한다. 필수 문서가 누락되면 해당 경로를 알리고 이에 의존하는 변경·승인을 보류한다. 별도 j-mode 호출이나 하네스는 필요 없다.
 
+- [pstack 선택 기준](../j-mode/references/pstack.md)에 따라 호출자 영향과 테스트가 놓친 동작을 살핀다. 반복 실패 시 공통 전제를 검토한다. 명시적으로 요청된 추가 검토도 독립 판정을 대체하지 않는다.
+
 ## 진입과 권한
 
 - 구현 결과와 증적이 제출되고 리뷰를 요청받았을 때 진입한다. 스킬에 관한 질문을 실제 리뷰 실행으로 취급하지 않는다.

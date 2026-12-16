@@ -7,6 +7,8 @@ description: "승인된 Plan의 다음 Task를 구현하거나 범위 내 리뷰
 
 이 파일을 기준으로 [작업 원칙](../j-mode/references/principles.md), [개발 절차](../j-mode/references/workflow.md), [검증 기준](../j-mode/references/verification.md)을 읽고 현재 프로젝트 지침이 있으면 함께 적용한다. [인계 규칙](../j-mode/references/handoff.md)을 확인한다. 필수 문서가 누락되면 해당 경로를 알리고 이에 의존하는 변경·승인을 보류한다. 별도 j-mode 호출이나 하네스는 필요 없다.
 
+- [pstack 선택 기준](../j-mode/references/pstack.md)에 따라 결함 원인과 재현 조건을 먼저 확인한다. 동작 중심 회귀 테스트와 코드 정리는 승인된 Task 안에서만 수행한다.
+
 ## 진입과 Task 선택
 
 1. 실제 Plan·Ledger, 브랜치·작업 트리·관련 커밋을 확인한다. 직전 리뷰는 `handoff.md`에 따라 최신 Review Pack보다 나중의 `reviews/{ISSUE}-Review-*.md`를 읽는다. 붙여넣은 리뷰 요약은 그 파일과 대조하고 파일을 우선한다. 질문·설명 요청은 실행 요청으로 취급하지 않는다. Plan 부재·승인 근거 부재·요청 Task 불명확 시 필요한 확인을 받고, 계획을 임의 생성하지 않는다.

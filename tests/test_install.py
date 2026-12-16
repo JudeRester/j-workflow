@@ -39,7 +39,7 @@ class Installation(unittest.TestCase):
             for folder in (".agents", ".kiro"):
                 base = self.project / folder / "skills"
                 skill = (base / name / "SKILL.md").read_text(encoding="utf-8")
-                for ref in ("principles", "verification", "handoff", "workflow"):
+                for ref in ("principles", "verification", "handoff", "workflow", "pstack"):
                     self.assertIn("../j-mode/references/" + ref + ".md", skill)
         self.assertFalse((self.project / "Plan.md").exists())
 
@@ -87,5 +87,24 @@ class Installation(unittest.TestCase):
 
     def test_broken_source(self):
         (self.repo / "skills/j-mode/references/handoff.md").unlink()
+        self.cli(code=1)
+        self.assertFalse(self.base.exists())
+
+    def test_optional_pstack_policy(self):
+        self.cli("--kiro")
+        for folder in (".agents", ".kiro"):
+            base = self.project / folder / "skills"
+            policy = base / "j-mode/references/pstack.md"
+            self.assertIn("(references/pstack.md)", (base / "j-mode/SKILL.md").read_text(encoding="utf-8"))
+            self.assertEqual(policy.read_bytes(), (self.repo / "skills/j-mode/references/pstack.md").read_bytes())
+            self.assertFalse((base / "pstack").exists())
+        policy.unlink()
+        self.cli("--kiro", "--check", code=1)
+        self.cli("--kiro", "--update")
+        self.cli("--kiro", "--check")
+
+    def test_broken_role_link(self):
+        skill = self.repo / "skills/reviewer/SKILL.md"
+        skill.write_bytes(skill.read_bytes().replace(b"references/pstack.md", b"references/missing.md"))
         self.cli(code=1)
         self.assertFalse(self.base.exists())

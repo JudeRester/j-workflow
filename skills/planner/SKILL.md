@@ -7,6 +7,8 @@ description: "최초 실행 계획을 작성하거나 BLOCKED_REPLAN을 해결�
 
 이 파일을 기준으로 [작업 원칙](../j-mode/references/principles.md), [개발 절차](../j-mode/references/workflow.md), [검증 기준](../j-mode/references/verification.md)을 읽고 현재 프로젝트 지침이 있으면 함께 적용한다. 기존 작업 인계나 Replan 시 [인계 규칙](../j-mode/references/handoff.md)을 확인한다. 필수 문서가 누락되면 해당 경로를 알리고 이에 의존하는 변경·승인을 보류한다. 별도 j-mode 호출이나 하네스는 필요 없다.
 
+- [pstack 선택 기준](../j-mode/references/pstack.md)에 따라 구조·이력과 변경 영향을 검토한다. 설계 대안은 Plan에 통합하고 실행이 필요한 검증은 담당자와 방법을 명시한다.
+
 ## 진입과 권한
 
 - 최초 계획 작성 또는 Replan을 수행하라는 요청이 있을 때 진입한다. 스킬에 대한 질문·의견 요청이나 단순 Plan 조회를 계획 수정 권한으로 해석하지 않는다.

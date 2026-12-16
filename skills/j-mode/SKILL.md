@@ -14,3 +14,5 @@ mode: true
 - 계획 기반 작업은 [개발 절차](references/workflow.md)를 읽고 명시된 역할만 수행한다. 계획 파일의 존재만으로 역할을 추정하지 않는다.
 - 계획·재계획은 [Planner](../planner/SKILL.md), 승인된 구현은 [Implementer](../implementer/SKILL.md), 별도 세션의 독립 판정은 [Reviewer](../reviewer/SKILL.md)를 사용한다. 역할이 불명확하면 실행 전에 확인한다.
 - 필요한 공통 파일이 누락되면 경로를 알리고 해당 규칙에 의존하는 변경·승인을 보류한다. 가능한 조사는 계속한다.
+
+- [pstack 선택 기준](references/pstack.md)을 적용한다. 단순 질문은 직접 처리하고 복잡한 구조·이력·영향 조사에만 필요한 전문 스킬을 선택한다. 전체 모드를 자동 실행하지 않는다.
