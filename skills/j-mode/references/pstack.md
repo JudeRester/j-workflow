@@ -16,7 +16,7 @@
 |---|---|
 | 동일한 전제를 둔 수정이 두 번 이상 같은 검증에 실패 | `principle-attack-the-premise` |
 | 장애 원인 조사·결함 수정 | `principle-fix-root-causes` |
-| 구현 결과 확인 | `principle-prove-it-works` |
+| 새 구현 결과 확인. 승인 반영만 할 때는 기존 증거와 대상 대조로 확인하며 유효한 테스트를 반복하지 않는다 | `principle-prove-it-works` |
 | 테스트 작성·적정성 검토 | `principle-test-behavior-not-implementation` |
 | API·입력·외부 시스템 경계 변경 | `principle-boundary-discipline` |
 | 복잡한 코드 경로 검토 | `principle-minimize-reader-load` |
@@ -41,6 +41,10 @@
 - 추가 검토는 `interrogate`, `thermo-nuclear-review`, `thermo-nuclear-code-quality-review`
 - 경쟁 구현·대규모 병렬 실행은 `arena`, `swarm`
 - 지침·자동화 변경은 `reflect`, `correct`, `no-prose`, `automate-me`
+
+## 명시적 검토 요청
+
+추가 검토를 요청받으면 기술 검토 결과와 요청 방식의 수행 여부를 따로 보고한다. 실행하지 못한 방식과 이유를 명시한다. 단일 검토를 다중 모델 검토로 대체했다고 보지 않는다. 승인 가능 여부는 [Reviewer 판정 기준](../../reviewer/SKILL.md)에 따른다.
 
 ## 역할과 결과
 
