@@ -22,3 +22,7 @@
 - 범위·담당·승인 같은 사용자 결정은 Planner가 Plan Change Log에 날짜와 함께 기록한다. Plan 본문 변경이 없는 착수 승인은 Implementer가 Ledger Notes에 기록한다.
 - Implementer는 Reviewer 판정을 반영할 때 Ledger Notes에 해당 Review 파일 경로를 남긴다.
 - 증적은 `reviews/evidence/{ISSUE}/` 등 저장소 안에 둔다. `~/.codex/` 같은 도구 전용 경로는 인계 근거로 쓰지 않는다.
+
+## 조정자 인계
+
+조정자는 완료 메시지와 실제 파일의 Issue·Task·Target·Responds to·승인 조건을 대조한다. 인계 파일이 필요한 단계는 파일 없이 진행하지 않는다. 자동 호출도 같은 파일과 양식을 사용한다. 필수 검토 보류는 새 판정으로 기록하지 않는다.

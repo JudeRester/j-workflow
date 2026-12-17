@@ -13,7 +13,13 @@ python -X utf8 scripts/install.py --project $project
 python -X utf8 scripts/install.py --project $project --check
 ```
 
-기본 대상은 프로젝트의 .agents/skills다. Kiro에도 설치하려면 설치·업데이트·검사 명령에 모두 `--kiro`를 추가한다. 네 스킬과 공통 문서·템플릿 13개 및 버전과 SHA-256을 담은 .j-workflow.json을 각 대상에 기록한다. 기존 AGENTS.md, Plan.md, 다른 스킬은 수정하지 않는다. 프로젝트별 실행 제한은 [예시](examples/AGENTS.md)를 참고해 직접 관리한다.
+기본 대상은 프로젝트의 .agents/skills다. Kiro에도 설치하려면 설치·업데이트·검사 명령에 모두 `--kiro`를 추가한다. 네 스킬과 공통 문서·템플릿 14개 및 버전과 SHA-256을 담은 .j-workflow.json을 각 대상에 기록한다. 기존 AGENTS.md, Plan.md, 다른 스킬은 수정하지 않는다. 프로젝트별 실행 제한은 [예시](examples/AGENTS.md)를 참고해 직접 관리한다.
+
+## 0.3.0 역할 조정
+
+`$j-mode 기능을 구현해줘`는 계획을 먼저 제출한다. 승인 후 `$j-mode 승인한 범위를 진행해줘`로 구현·독립 검토·수정·완료 기록을 조정한다. `$j-mode 현재 상태를 알려줘`는 조회만 한다. [조정 규칙](skills/j-mode/references/orchestration.md)을 따른다.
+
+실행기가 독립 에이전트 호출을 지원하고 허용해야 한다. 미지원 시 아래 역할을 각각 수동 호출한다. 설치기는 문서를 배포하며 백그라운드 서비스를 실행하지 않는다. 역할 직접 호출은 한 역할에서 멈춘다.
 
 ## 호출
 
@@ -60,4 +66,4 @@ python -X utf8 -B -m unittest discover -s tests -v
 - SELECTIVE는 복잡한 조사·설계 등에서 필요한 스킬을 선택한다.
 - EXPLICIT는 사용자 요청이 있어야 한다. 예를 들어 `$reviewer $interrogate`로 추가 검토를 요청할 수 있다. 역할과 도구 제약이 허용하는 범위에서만 실행한다.
 
-0.1.0 및 0.2.0 설치본은 위 업데이트 명령으로 갱신한다. 설치 검사는 파일과 상대 경로를 확인한다. 실제 스킬 선택은 실행 환경별로 [행동 시나리오](tests/scenarios.md)를 확인한다.
+기존 설치본은 위 업데이트 명령으로 갱신한다. 설치 검사는 파일과 상대 경로를 확인한다. 실제 스킬 선택은 실행 환경별로 [행동 시나리오](tests/scenarios.md)를 확인한다.

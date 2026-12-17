@@ -10,6 +10,7 @@
 | Implementer | `implementer/SKILL.md` | 승인 Task·범위 내 지적 구현. Plan은 Ledger 블록만 수정 |
 | Reviewer | `reviewer/SKILL.md` | 별도 세션에서 독립 리뷰. Review 파일만 작성, 코드·Plan·Ledger 수정 금지 |
 
+- 사용자가 j-mode에 계획 기반 작업을 요청하면 [조정 절차](orchestration.md)에 따라 메인 에이전트가 필요한 역할을 지정할 수 있다. 직접 호출된 역할은 다음 역할을 호출하지 않는다.
 - 지정된 역할의 스킬을 읽고 수행한다. 역할이 불명확하면 실행 전에 확인하며, 도구 이름이나 이 파일만으로 현재 역할을 추정하지 않는다. 명시적 지정 없이 역할을 전환하지 않는다.
 - 최초 계획·Replan → 사용자 계획 승인 → Implementer → 지정 Gate에서 Reviewer 순서다. 매 Task마다 Planner를 호출하지 않는다.
 - 범위 내 리뷰 수정은 Implementer, 계획 변경은 Planner에게 인계한다.
@@ -29,7 +30,7 @@ Implementer는 Phase 순서대로 핵심 변경 하나씩 수행한다. 착수 �
 - Implementer는 `BLOCKED_REPLAN`과 실제 커밋 또는 `no changes`를 기록하고 Planner에게 인계한다. Plan 본문은 Planner가 변경하고 사용자 승인 후 재개한다.
 - Replan Report 필수: **Where I stopped / What blocked me / Which Plan assumption is wrong / Options (1~3, 장단점·위험) / Recommendation**.
 - Phase 종료 또는 Plan의 더 이른 Gate에서 대상 Task가 모두 `NEED_REVIEW` 또는 `DONE`이고 미승인 구현이 있으면 Review Pack을 제출하고 멈춘다. 판정 대기 중인 제출은 반복하지 않는다. `FIX` 후에는 증적만 보완했더라도 새 Review Pack으로 재리뷰를 요청한다.
-- 제출 안내: `✅ 모든 Task 구현 완료. Review Pack을 생성했습니다. → 사용자: Reviewer 세션에서 `$reviewer {ISSUE}`로 리뷰를 요청해 주세요. → Review Pack 위치: reviews/{ISSUE}-ReviewPack-{YYYYMMDD-HHmm}.md`
+- 수동 인계 시 제출 안내: `✅ 모든 Task 구현 완료. Review Pack을 생성했습니다. → 사용자: Reviewer 세션에서 `$reviewer {ISSUE}`로 리뷰를 요청해 주세요. → Review Pack 위치: reviews/{ISSUE}-ReviewPack-{YYYYMMDD-HHmm}.md`
 - 리뷰 승인은 변경된 구현에 자동 승계하지 않는다. 다음 Task·Phase는 Plan의 의존성·Gate와 필요한 사용자 지시를 충족해야 착수한다. 충족한 승인을 다시 요청하거나 별도 종료 승인을 추가하지 않는다.
 
 ## Task Ledger

@@ -108,3 +108,15 @@ class Installation(unittest.TestCase):
         skill.write_bytes(skill.read_bytes().replace(b"references/pstack.md", b"references/missing.md"))
         self.cli(code=1)
         self.assertFalse(self.base.exists())
+
+    def test_orchestration_entry_and_repair(self):
+        self.cli("--kiro")
+        for directory in (".agents", ".kiro"):
+            base = self.project / directory / "skills/j-mode"
+            rule = base / "references/orchestration.md"
+            self.assertIn("(references/orchestration.md)", (base / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertEqual(rule.read_bytes(), (self.repo / "skills/j-mode/references/orchestration.md").read_bytes())
+            rule.unlink()
+        self.cli("--kiro", "--check", code=1)
+        self.cli("--kiro", "--update")
+        self.cli("--kiro", "--check")

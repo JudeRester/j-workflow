@@ -12,6 +12,7 @@ FILES = (
     "j-mode/references/principles.md",
     "j-mode/references/delegation.md",
     "j-mode/references/workflow.md",
+    "j-mode/references/orchestration.md",
     "j-mode/references/verification.md",
     "j-mode/references/handoff.md",
     "j-mode/references/pstack.md",
